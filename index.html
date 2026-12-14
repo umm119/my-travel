@@ -173,9 +173,9 @@ async src="//gc.zgo.at/count.js"></script>
    // 2. 全スポットのカードに「みんなで共有できるいいね！❤️」ボタンを追加
     document.querySelectorAll("main section").forEach((section, index) => {
       const spotId = "spot_" + (index + 1);
-      const localLikedKey = "umm119_liked_" + spotId;
+      const localLikedKey = "umm119_v2_liked_" + spotId;
       let isLiked = localStorage.getItem(localLikedKey) === "true";
-      let count = 0;
+      let count = isLiked ? 1 : 0;
 
       const area = document.createElement("div");
       area.className = "like-area";
@@ -183,26 +183,31 @@ async src="//gc.zgo.at/count.js"></script>
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "like-btn" + (isLiked ? " liked" : "");
-      btn.textContent = "🤍 いいね！ ...";
 
       const updateText = () => {
         btn.textContent = (isLiked ? "❤️ いいね！ " : "🤍 いいね！ ") + count;
       };
+      updateText();
 
-      // サーバーから現在の合計いいね数を取得
+      // サーバーから現在の合計いいね数を取得（未作成時は自分の状態を維持）
       fetch(`https://api.counterapi.dev/v1/umm119-my-travel/${spotId}`)
-        .then(res => res.json())
+        .then(res => {
+          if (!res.ok) throw new Error("not found");
+          return res.json();
+        })
         .then(data => {
-          count = data.count || 0;
-          updateText();
+          if (typeof data.count === "number") {
+            count = Math.max(data.count, isLiked ? 1 : 0);
+            updateText();
+          }
         })
         .catch(() => {
           updateText();
         });
 
-      // ボタンを押したときの処理（1人1回まで＋サーバーの数字を増やす）
+      // ボタンを押したときの処理
       btn.addEventListener("click", () => {
-        if (isLiked) return; // すでに押していたら二重カウントを防ぐ
+        if (isLiked) return;
         isLiked = true;
         count += 1;
         btn.classList.add("liked");
