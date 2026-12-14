@@ -129,3 +129,107 @@ nav a:hover {
 .top-btn:hover {
   background-color: #5f7a6c;
 }
+
+/* ===== ダークモード切り替えボタン ===== */
+.theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+  background-color: #ffffff;
+  color: #333333;
+  border: 2px solid #789687;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, background-color 0.3s, color 0.3s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+}
+
+/* ===== いいね！❤️ボタン ===== */
+.like-area {
+  margin-top: 15px;
+  text-align: right;
+}
+
+.like-btn {
+  background-color: #fff5f7;
+  color: #e05270;
+  border: 1.5px solid #f3b8c4;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.like-btn:hover {
+  background-color: #ffe6ec;
+  transform: scale(1.05);
+}
+
+.like-btn.liked {
+  background-color: #e05270;
+  color: #ffffff;
+  border-color: #e05270;
+}
+
+/* ===== ダークモード時の配色 ===== */
+body.dark-mode {
+  background-color: #181c1a;
+  color: #e6ebe8;
+}
+
+body.dark-mode header {
+  background-color: #4f695c;
+}
+
+body.dark-mode nav a {
+  background-color: #262e2a;
+  color: #a9c7b8;
+  border-color: #789687;
+}
+
+body.dark-mode h2 {
+  color: #a9c7b8;
+  border-bottom-color: #789687;
+}
+
+body.dark-mode section {
+  background-color: #222825;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .tag {
+  background-color: #2f3b35;
+  color: #b7d4c6;
+}
+
+body.dark-mode .info {
+  background-color: #2a332f;
+}
+
+body.dark-mode .theme-toggle {
+  background-color: #222825;
+  color: #f5d76e;
+  border-color: #a9c7b8;
+}
+
+body.dark-mode .like-btn {
+  background-color: #332428;
+  color: #ff8fa6;
+  border-color: #6e3d49;
+}
+
+body.dark-mode .like-btn.liked {
+  background-color: #e05270;
+  color: #ffffff;
+  border-color: #e05270;
+}

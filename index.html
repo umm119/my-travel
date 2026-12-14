@@ -151,5 +151,59 @@
 <a href="#top" class="top-btn">↑ TOP</a>
 <script data-goatcounter="https://umm119.goatcounter.com/count"
 async src="//gc.zgo.at/count.js"></script>
+<!-- ダークモード切り替えボタン -->
+  <button id="theme-toggle" class="theme-toggle" type="button">🌙 ダーク</button>
+
+  <!-- いいね＆ダークモード機能スクリプト -->
+  <script>
+    // 1. ダークモード切り替え（設定をブラウザに保存）
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("travel_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeBtn.textContent = "☀️ ライト";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      themeBtn.textContent = isDark ? "☀️ ライト" : "🌙 ダーク";
+      localStorage.setItem("travel_theme", isDark ? "dark" : "light");
+    });
+
+    // 2. 全スポットのカードに「いいね！❤️」ボタンを自動追加
+    document.querySelectorAll("main section").forEach((section, index) => {
+      const titleEl = section.querySelector("h3");
+      const spotKey = "like_spot_" + (titleEl ? titleEl.textContent.trim() : index);
+
+      let count = parseInt(localStorage.getItem(spotKey + "_count") || "0", 10);
+      let isLiked = localStorage.getItem(spotKey + "_liked") === "true";
+
+      const area = document.createElement("div");
+      area.className = "like-area";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "like-btn" + (isLiked ? " liked" : "");
+
+      const updateText = () => {
+        btn.textContent = (isLiked ? "❤️ いいね！ " : "🤍 いいね！ ") + count;
+      };
+      updateText();
+
+      btn.addEventListener("click", () => {
+        isLiked = !isLiked;
+        count += isLiked ? 1 : -1;
+        if (count < 0) count = 0;
+
+        btn.classList.toggle("liked", isLiked);
+        localStorage.setItem(spotKey + "_count", count);
+        localStorage.setItem(spotKey + "_liked", isLiked);
+        updateText();
+      });
+
+      area.appendChild(btn);
+      section.appendChild(area);
+    });
+  </script>
 </body>
 </html>
