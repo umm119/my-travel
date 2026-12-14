@@ -1,0 +1,131 @@
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #f5f3ef;
+  color: #333;
+}
+
+header {
+  background-color: #789687;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+header h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+main {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #567565;
+  margin-bottom: 30px;
+}
+
+section {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+section h3 {
+  color: #789687;
+  font-size: 24px;
+}
+
+footer {
+  background-color: #789687;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+/* 写真のデザイン */
+section img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  display: block;
+  margin: 15px auto;
+  border-radius: 10px;
+}
+
+/* ボタンを押したときに滑らかにスクロールする */
+html {
+  scroll-behavior: smooth;
+}
+
+/* メニュー（ナビゲーション）のデザイン */
+nav {
+  margin-top: 15px;
+}
+
+nav a {
+  display: inline-block;
+  background-color: white;
+  color: #789687;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 20px;
+  margin: 0 5px;
+  border-radius: 20px;
+}
+
+nav a:hover {
+  background-color: #f0f0f0;
+}
+
+/* タグバッジのデザイン */
+.tags {
+  margin: 8px 0 12px;
+}
+
+.tag {
+  display: inline-block;
+  background-color: #eef3f0;
+  color: #5b7869;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 15px;
+  margin-right: 6px;
+}
+
+/* ワンポイント情報のボックス */
+.info {
+  background-color: #f7f9f8;
+  border-left: 4px solid #789687;
+  padding: 12px 16px 12px 32px;
+  margin-top: 15px;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 右下に固定されるTOPへ戻るボタン */
+.top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #789687;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.top-btn:hover {
+  background-color: #5f7a6c;
+}
