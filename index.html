@@ -11,12 +11,14 @@
 
   <header id="top">
     <h1>My Travel</h1>
-   <nav>
+  <nav>
     <a href="#kyoto">京都</a>
     <a href="#osaka">大阪</a>
     <a href="#mie">三重</a>
     <a href="#nagoya">名古屋</a>
     <a href="#hokkaido">北海道</a>
+    <a href="#fukui">福井</a>
+    <a href="#tottori">鳥取</a>
   </nav>
     <p>私が行ってよかったおすすめ旅行スポット</p>
   </header>
@@ -104,6 +106,20 @@
         <li><strong>エリア：</strong>三重県熊野市</li>
         <li><strong>ポイント：</strong>岩場を歩くのでスニーカーが必須！</li>
       </ul>
+      </section>
+    <section>
+      <h3>② 夫婦岩（めおといわ）</h3>
+      <div class="tags">
+        <span class="tag">#絶景</span>
+        <span class="tag">#パワースポット</span>
+      </div>
+      <img src="images/meotoiwa.jpg" alt="夫婦岩">
+      <p><strong>おすすめ度：</strong>★★★★★</p>
+      <p>大注連縄で結ばれた2つの岩が海に並ぶ神秘的なスポット！海風を感じながら眺める景色が最高！</p>
+      <ul class="info">
+        <li><strong>エリア：</strong>三重県伊勢市二見町</li>
+        <li><strong>ポイント：</strong>夫婦岩の間から昇る朝日や、カエルの置物も要チェック！</li>
+      </ul>
     </section>
 
     <!-- ここから名古屋 -->
@@ -142,7 +158,42 @@
       </ul>
     </section>
 
-    
+    <!-- ここから福井 -->
+    <h2 id="fukui">福井のおすすめスポット</h2>
+
+    <section>
+      <h3>① 東尋坊（とうじんぼう）</h3>
+      <div class="tags">
+        <span class="tag">#絶景</span>
+        <span class="tag">#断崖絶壁</span>
+      </div>
+      <img src="images/tojinbo.jpg" alt="東尋坊">
+      <p><strong>おすすめ度：</strong>★★★★★</p>
+      <p>日本海の荒波に削られた迫力満点の断崖絶壁！岩場の上から見下ろす景色はスリルと感動がすごい！</p>
+      <ul class="info">
+        <li><strong>エリア：</strong>福井県坂井市三国町</li>
+        <li><strong>ポイント：</strong>足元が岩場なのでスニーカーで行くのがおすすめ！周辺の海鮮グルメも絶品！</li>
+      </ul>
+    </section>
+
+    <!-- ここから鳥取 -->
+    <h2 id="tottori">鳥取のおすすめスポット</h2>
+
+    <section>
+      <h3>① 鳥取砂丘</h3>
+      <div class="tags">
+        <span class="tag">#絶景</span>
+        <span class="tag">#大自然</span>
+      </div>
+      <img src="images/tottori.jpg" alt="鳥取砂丘">
+      <p><strong>おすすめ度：</strong>★★★★★</p>
+      <p>見渡す限り砂と日本海が広がる日本最大級の砂丘！急な砂の坂「馬の背」を登りきった先の景色は圧巻！</p>
+      <ul class="info">
+        <li><strong>エリア：</strong>鳥取県鳥取市福部町</li>
+        <li><strong>ポイント：</strong>風紋がきれいな朝の時間帯や、夕日が沈む時間帯もおすすめ！</li>
+      </ul>
+    </section>
+
   </main>
 
   <footer>
@@ -172,7 +223,8 @@ async src="//gc.zgo.at/count.js"></script>
 
    // 2. 全スポットのカードに「みんなで共有できるいいね！❤️」ボタンを追加
     document.querySelectorAll("main section").forEach((section, index) => {
-      const spotId = "spot_" + (index + 1);
+     const imgEl = section.querySelector("img");
+      const spotId = imgEl ? imgEl.getAttribute("src").replace(/[^a-zA-Z0-9]/g, "_") : "spot_" + (index + 1);
       const localLikedKey = "umm119_v2_liked_" + spotId;
       let isLiked = localStorage.getItem(localLikedKey) === "true";
       let count = isLiked ? 1 : 0;
